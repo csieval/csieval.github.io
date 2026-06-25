@@ -1,0 +1,150 @@
+[
+  {
+    "id": "model_001",
+    "name": "EV-CsiNet",
+    "submitter": "CSIEval Team",
+    "affiliation": "CSI Research Lab",
+    "submitted_at": "2026-06-22",
+    "repo_url": "",
+    "task": "eigenvector_feedback",
+    "description": "Enhanced eigenvector-based CSI feedback compression with attention mechanism.",
+    "metrics": {
+      "task_performance": {
+        "nmse": {"value": -17.39, "unit": "dB", "higher_is_better": false},
+        "mse": {"value": 0.000668, "unit": "", "higher_is_better": false},
+        "rho": {"value": 0.9811, "unit": "", "higher_is_better": true},
+        "sgcs": {"value": 0.9665, "unit": "", "higher_is_better": true},
+        "evm": {"value": 16.46, "unit": "%", "higher_is_better": false}
+      },
+      "storage": {
+        "size": {"value": 8.25, "unit": "MB", "higher_is_better": false},
+        "params": {"value": 2.16, "unit": "M", "higher_is_better": false},
+        "memory": {"value": 23.13, "unit": "MB", "higher_is_better": false},
+        "compression": {"value": 0.125, "unit": "", "higher_is_better": false},
+        "csi_reduction_rate": {"value": 18.75, "unit": "%", "higher_is_better": true},
+        "overhead": {"value": 52, "unit": "bytes", "higher_is_better": false}
+      },
+      "computation": {
+        "latency": {"value": 5.15, "unit": "ms", "higher_is_better": false},
+        "flops": {"value": 13857792, "unit": "FLOPs", "higher_is_better": false},
+        "macs": {"value": 6928896, "unit": "MACs", "higher_is_better": false}
+      },
+      "robustness": {
+        "snr_nmse_slope": {"value": -0.0265, "unit": "dB/dB", "higher_is_better": false},
+        "id_baseline": {"value": -13.74, "unit": "dB", "higher_is_better": false},
+        "zero_shot": {"value": -7.58, "unit": "dB", "higher_is_better": false},
+        "gap_nmse": {"value": -0.146, "unit": "dB", "higher_is_better": false},
+        "fine_tune_closed_gap": {"value": 53.9, "unit": "%", "higher_is_better": true}
+      }
+    },
+    "sub_results": {
+      "snr_curve": [
+        {"snr_db": 5, "nmse_db": -16.30, "sgcs": 0.921},
+        {"snr_db": 10, "nmse_db": -16.54, "sgcs": 0.931},
+        {"snr_db": 15, "nmse_db": -16.74, "sgcs": 0.939},
+        {"snr_db": 20, "nmse_db": -16.88, "sgcs": 0.945},
+        {"snr_db": 25, "nmse_db": -17.00, "sgcs": 0.950},
+        {"snr_db": 30, "nmse_db": -17.10, "sgcs": 0.954},
+        {"snr_db": 40, "nmse_db": -17.24, "sgcs": 0.959}
+      ],
+      "quant_curve": [
+        {"quant_bits": 0, "nmse_db": -17.39, "sgcs": 0.9665},
+        {"quant_bits": 2, "nmse_db": -8.08, "sgcs": 0.8842},
+        {"quant_bits": 4, "nmse_db": -16.30, "sgcs": 0.9640},
+        {"quant_bits": 8, "nmse_db": -17.39, "sgcs": 0.9665}
+      ],
+      "fine_tune_curve": [
+        {"n_support": 0, "closed_gap_pct": 0, "nmse_db": -7.59},
+        {"n_support": 5, "closed_gap_pct": 20.2, "nmse_db": -7.60},
+        {"n_support": 10, "closed_gap_pct": 19.8, "nmse_db": -7.60},
+        {"n_support": 20, "closed_gap_pct": 18.5, "nmse_db": -7.59},
+        {"n_support": 50, "closed_gap_pct": 20.3, "nmse_db": -7.60},
+        {"n_support": 100, "closed_gap_pct": 19.3, "nmse_db": -7.60},
+        {"n_support": 300, "closed_gap_pct": 53.9, "nmse_db": -7.64}
+      ]
+    },
+    "overall_score": 92.5
+  },
+  {
+    "id": "model_002",
+    "name": "CsiNet-Pro",
+    "submitter": "WirelessAI",
+    "affiliation": "WirelessAI Institute",
+    "submitted_at": "2026-05-10",
+    "repo_url": "",
+    "task": "eigenvector_feedback",
+    "description": "Professional-grade CsiNet with deep residual blocks and learned quantization.",
+    "metrics": {
+      "task_performance": {
+        "nmse": {"value": -16.82, "unit": "dB", "higher_is_better": false},
+        "mse": {"value": 0.000812, "unit": "", "higher_is_better": false},
+        "rho": {"value": 0.9758, "unit": "", "higher_is_better": true},
+        "sgcs": {"value": 0.9521, "unit": "", "higher_is_better": true},
+        "evm": {"value": 18.22, "unit": "%", "higher_is_better": false}
+      },
+      "storage": {
+        "size": {"value": 4.52, "unit": "MB", "higher_is_better": false},
+        "params": {"value": 1.18, "unit": "M", "higher_is_better": false},
+        "memory": {"value": 15.80, "unit": "MB", "higher_is_better": false},
+        "compression": {"value": 0.095, "unit": "", "higher_is_better": false},
+        "csi_reduction_rate": {"value": 24.50, "unit": "%", "higher_is_better": true},
+        "overhead": {"value": 40, "unit": "bytes", "higher_is_better": false}
+      },
+      "computation": {
+        "latency": {"value": 4.22, "unit": "ms", "higher_is_better": false},
+        "flops": {"value": 9520000, "unit": "FLOPs", "higher_is_better": false},
+        "macs": {"value": 4760000, "unit": "MACs", "higher_is_better": false}
+      },
+      "robustness": {
+        "snr_nmse_slope": {"value": -0.0381, "unit": "dB/dB", "higher_is_better": false},
+        "id_baseline": {"value": -12.95, "unit": "dB", "higher_is_better": false},
+        "zero_shot": {"value": -8.21, "unit": "dB", "higher_is_better": false},
+        "gap_nmse": {"value": -0.283, "unit": "dB", "higher_is_better": false},
+        "fine_tune_closed_gap": {"value": 62.4, "unit": "%", "higher_is_better": true}
+      }
+    },
+    "sub_results": {},
+    "overall_score": 89.1
+  },
+  {
+    "id": "model_003",
+    "name": "DeepCsiNet",
+    "submitter": "6G Research Group",
+    "affiliation": "Tsinghua University",
+    "submitted_at": "2026-04-18",
+    "repo_url": "",
+    "task": "eigenvector_feedback",
+    "description": "Deep CsiNet variant with 12-layer transformer-inspired encoder.",
+    "metrics": {
+      "task_performance": {
+        "nmse": {"value": -15.45, "unit": "dB", "higher_is_better": false},
+        "mse": {"value": 0.001102, "unit": "", "higher_is_better": false},
+        "rho": {"value": 0.9681, "unit": "", "higher_is_better": true},
+        "sgcs": {"value": 0.9378, "unit": "", "higher_is_better": true},
+        "evm": {"value": 21.05, "unit": "%", "higher_is_better": false}
+      },
+      "storage": {
+        "size": {"value": 12.80, "unit": "MB", "higher_is_better": false},
+        "params": {"value": 3.35, "unit": "M", "higher_is_better": false},
+        "memory": {"value": 35.60, "unit": "MB", "higher_is_better": false},
+        "compression": {"value": 0.188, "unit": "", "higher_is_better": false},
+        "csi_reduction_rate": {"value": 12.00, "unit": "%", "higher_is_better": true},
+        "overhead": {"value": 78, "unit": "bytes", "higher_is_better": false}
+      },
+      "computation": {
+        "latency": {"value": 8.45, "unit": "ms", "higher_is_better": false},
+        "flops": {"value": 22400000, "unit": "FLOPs", "higher_is_better": false},
+        "macs": {"value": 11200000, "unit": "MACs", "higher_is_better": false}
+      },
+      "robustness": {
+        "snr_nmse_slope": {"value": -0.0198, "unit": "dB/dB", "higher_is_better": false},
+        "id_baseline": {"value": -14.88, "unit": "dB", "higher_is_better": false},
+        "zero_shot": {"value": -7.71, "unit": "dB", "higher_is_better": false},
+        "gap_nmse": {"value": -0.118, "unit": "dB", "higher_is_better": false},
+        "fine_tune_closed_gap": {"value": 48.2, "unit": "%", "higher_is_better": true}
+      }
+    },
+    "sub_results": {},
+    "overall_score": 85.3
+  }
+]
