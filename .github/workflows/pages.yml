@@ -1,16 +1,20 @@
 name: Deploy CSIEval Pages
+
 on:
   workflow_dispatch:
   push:
     branches: [main]
     paths: [csieval-pages.zip, .github/workflows/pages.yml]
+
 permissions:
   contents: read
   pages: write
   id-token: write
+
 concurrency:
   group: github-pages
   cancel-in-progress: false
+
 jobs:
   deploy:
     runs-on: ubuntu-latest
@@ -25,9 +29,26 @@ jobs:
         env:
           API: ${{ vars.CSIEVAL_API_URL }}
         run: |
-          curl --fail --silent --show-error --max-time 20 "$API/api/leaderboard"
-          unzip -q csieval-pages.zip -d dist
+          curl --fail --silent --show-error --max-time 20 "$API/api/leaderboard" >/dev/null
+          python3 - <<'PY'
+          from pathlib import Path
+          from zipfile import ZipFile
+
+          with ZipFile('csieval-pages.zip') as archive:
+              for entry in archive.infolist():
+                  relative = Path(entry.filename.replace(chr(92), '/'))
+                  if relative.is_absolute() or '..' in relative.parts:
+                      raise ValueError(entry.filename)
+                  destination = Path('dist') / relative
+                  if entry.filename.endswith(('/', chr(92))):
+                      destination.mkdir(parents=True, exist_ok=True)
+                  else:
+                      destination.parent.mkdir(parents=True, exist_ok=True)
+                      destination.write_bytes(archive.read(entry))
+          PY
           test -f dist/index.html
+          test -f dist/data/leaderboard.json
+          test -f dist/data/config.json
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
